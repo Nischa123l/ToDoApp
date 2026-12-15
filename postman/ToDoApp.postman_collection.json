@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "9c7d1c20-4f4c-4c8e-9f77-6a5e8d7f1a20",
+    "name": "ToDoApp REST API",
+    "description": "Requests for the ToDoApp task resource. Run Create first and copy its returned _id into the {{taskId}} variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5001"
+    },
+    {
+      "key": "taskId",
+      "value": "REPLACE_WITH_CREATED_TASK_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Expected: 201 Created. Copy data._id into the taskId collection variable.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Organize weekly team meeting\",\n  \"description\": \"Prepare agenda and invite collaborators\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2027-01-20T09:00:00.000Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Read all tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Expected: 200 OK with an array of tasks."
+      }
+    },
+    {
+      "name": "2b. Filter completed tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?completed=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks?completed=true"
+          ]
+        },
+        "description": "Expected: 200 OK with completed tasks only."
+      }
+    },
+    {
+      "name": "3. Read task by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Expected: 200 OK. Use an existing taskId."
+      }
+    },
+    {
+      "name": "4. Update task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Expected: 200 OK with the updated task.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Organize project team meeting\",\n  \"description\": \"Agenda prepared and invitations sent\",\n  \"isCompleted\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Delete task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Expected: 204 No Content. Run after the other ID-based tests."
+      }
+    }
+  ]
+}

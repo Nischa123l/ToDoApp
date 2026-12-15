@@ -1,0 +1,26 @@
+### Health check
+GET http://localhost:5001/health
+
+### CREATE task
+POST http://localhost:5001/api/tasks
+Content-Type: application/json
+
+{"title":"Prepare REST API presentation","description":"Explain the request and response flow","isCompleted":false,"dueDate":"2027-01-15T10:00:00.000Z"}
+
+### READ all tasks
+GET http://localhost:5001/api/tasks
+
+### READ completed tasks only
+GET http://localhost:5001/api/tasks?completed=true
+
+### READ one task (replace ID)
+GET http://localhost:5001/api/tasks/REPLACE_WITH_TASK_ID
+
+### UPDATE task (replace ID)
+PUT http://localhost:5001/api/tasks/REPLACE_WITH_TASK_ID
+Content-Type: application/json
+
+{"title":"Prepare final REST API presentation","isCompleted":true}
+
+### DELETE task (replace ID)
+DELETE http://localhost:5001/api/tasks/REPLACE_WITH_TASK_ID
